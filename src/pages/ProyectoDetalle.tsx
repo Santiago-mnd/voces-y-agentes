@@ -29,7 +29,7 @@ function Parrafos({ texto }: { texto: string }) {
 function ProyectoSeccion({ titulo, texto }: { titulo: string; texto: string }) {
   return (
     <section>
-      <p className="font-heading text-sm uppercase tracking-[0.4em] text-secondary mb-4">{titulo}</p>
+      <h2 className="font-heading text-sm uppercase tracking-[0.4em] text-secondary mb-4">{titulo}</h2>
       <Parrafos texto={texto} />
     </section>
   );
@@ -107,7 +107,7 @@ export function ProyectoDetalle() {
 
         {p.media?.galeria && p.media.galeria.length > 0 && (
           <div className="mt-14">
-            <p className="font-heading text-sm uppercase tracking-[0.4em] text-secondary mb-6">Así se ve en el territorio</p>
+            <h2 className="font-heading text-sm uppercase tracking-[0.4em] text-secondary mb-6">Así se ve en el territorio</h2>
             {p.vistaGaleria === 'carrusel' ? (
               <ProyectoCarrusel images={p.media.galeria} nombre={p.nombre} />
             ) : (
@@ -162,7 +162,7 @@ export function ProyectoDetalle() {
 
       {otros.length > 0 && (
         <SectionWrapper id="otros-proyectos" className="bg-surface" paddingClass="pb-20 md:pb-28">
-          <p className="font-heading text-sm uppercase tracking-[0.4em] text-secondary mb-6">Otras colectivas</p>
+          <h2 className="font-heading text-sm uppercase tracking-[0.4em] text-secondary mb-6">Otras colectivas</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {otros.map((o) => (
               <Link key={o.slug} to={`/proyectos/${o.slug}`} className="group border border-neutral/10 bg-white p-5 hover:shadow-md hover:-translate-y-0.5 transition-all">

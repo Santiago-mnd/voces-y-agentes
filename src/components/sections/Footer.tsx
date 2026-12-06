@@ -26,6 +26,8 @@ export function Footer() {
     <>
       {/* Panel de créditos — se despliega justo arriba del footer */}
       <div
+        id="footer-credits"
+        inert={!showCredits}
         className={`bg-surface border-t-4 border-accent overflow-hidden transition-all duration-500 ease-in-out ${
           showCredits ? 'max-h-96 py-12' : 'max-h-0'
         }`}
@@ -74,6 +76,8 @@ export function Footer() {
         </p>
         <button
           onClick={() => setShowCredits((v) => !v)}
+          aria-expanded={showCredits}
+          aria-controls="footer-credits"
           className="text-xs text-surface/50 hover:text-surface transition-colors cursor-pointer uppercase tracking-widest mt-1"
         >
           {showCredits ? 'Cerrar créditos ↓' : 'Créditos ↑'}
