@@ -16,12 +16,36 @@ interface LightboxProps extends GalleryBaseProps {
 // Lightbox controlado: overlay full-viewport con portal al body (immune a
 // ancestros con transform, que rompen position:fixed).
 function Lightbox({ images, nombre, index, onClose, onStep }: LightboxProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    closeRef.current?.focus();
+    return () => previous?.focus();
+  }, []);
+
   useEffect(() => {
     document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowRight') onStep(1);
       if (e.key === 'ArrowLeft') onStep(-1);
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusable = dialogRef.current.querySelectorAll<HTMLElement>('button');
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!first || !last) return;
+        const active = document.activeElement;
+        const inside = active instanceof Node && dialogRef.current.contains(active);
+        if (e.shiftKey && (active === first || !inside)) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && (active === last || !inside)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     document.addEventListener('keydown', onKey);
     return () => {
@@ -32,6 +56,7 @@ function Lightbox({ images, nombre, index, onClose, onStep }: LightboxProps) {
 
   return createPortal(
     <div
+      ref={dialogRef}
       className="fixed inset-0 z-100 bg-neutral/95 flex flex-col items-center justify-center p-4 md:p-10"
       role="dialog"
       aria-modal="true"
@@ -43,6 +68,7 @@ function Lightbox({ images, nombre, index, onClose, onStep }: LightboxProps) {
           {nombre} — {index + 1}/{images.length}
         </p>
         <button
+          ref={closeRef}
           type="button"
           onClick={onClose}
           aria-label="Cerrar galería"
