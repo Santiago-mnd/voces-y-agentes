@@ -84,9 +84,9 @@ export function Proyectos() {
       <script type="application/ld+json">{JSON.stringify(itemListLd)}</script>
       <div className="max-w-3xl mb-14">
         <p className="font-heading text-sm uppercase tracking-[0.4em] text-secondary mb-4">Proyectos seleccionados</p>
-        <h2 className="font-heading text-4xl md:text-5xl text-neutral uppercase tracking-[0.028em] leading-tight heading-balanced mb-6">
+        <h1 className="font-heading text-4xl md:text-5xl text-neutral uppercase tracking-[0.028em] leading-tight heading-balanced mb-6">
           Las colectivas del laboratorio
-        </h2>
+        </h1>
         <p className="font-body text-lg text-neutral leading-relaxed">
           Proyectos nacidos y acompañados dentro de Voces y Agentes. Cada ficha reúne lo que hicieron, lo que aprendieron y lo que dejaron en movimiento en sus territorios.
         </p>
@@ -128,9 +128,9 @@ export function Proyectos() {
                   </span>
                 </div>
                 <div>
-                  <h3 className="font-heading text-2xl text-neutral uppercase tracking-[0.02em] leading-tight group-hover:text-primary transition-colors">
+                  <h2 className="font-heading text-2xl text-neutral uppercase tracking-[0.02em] leading-tight group-hover:text-primary transition-colors">
                     {p.nombre}
-                  </h3>
+                  </h2>
                   {p.tagline && <p className="font-body text-sm text-neutral/80 leading-relaxed mt-2">{p.tagline}</p>}
                 </div>
                 <p className="font-body text-xs font-extrabold uppercase tracking-widest text-secondary mt-auto">{territorios}</p>
